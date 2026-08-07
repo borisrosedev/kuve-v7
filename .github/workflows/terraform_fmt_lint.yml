@@ -1,0 +1,44 @@
+---
+name: Formatting & Linting Terraform Code
+run-name: "${{ github.actor }} is running Formatting & Linting Terraform Code"
+on:
+    push:
+        branches:
+            - main
+            - prep
+env:
+    TF_VERSION: '1.15.6'
+    TFLINT_VERSION: 'v0.64.0'
+jobs:
+    format-terraform:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+        steps:
+            - name: checkout
+              uses: actions/checkout@v7
+              with:
+                fetch-depth: 0
+            - name: setup terraform
+              uses: hashicorp/setup-terraform@v4
+              with:
+                terraform_version: ${{ env.TF_VERSION }}
+            - name: terraform format check
+              run: |
+                make tf.fmt.ci
+              continue-on-error: false
+
+            - name: 'Setup TFLint'
+              uses: terraform-linters/setup-tflint@v6
+              with:
+                tflint_version: ${{ env.TFLINT_VERSION }}
+
+            - name: create path to ssh public key
+              run: |
+                mkdir ~/.ssh && echo ${{ secrets.SSH_PUBLIC_KEY }} >  ~/.ssh/terraform-ipssi.pub
+                cat ~/.ssh/terraform-ipssi.pub
+
+            - name: terraform tflint check
+              run: |
+                make tf.lint.ci
+              continue-on-error: false

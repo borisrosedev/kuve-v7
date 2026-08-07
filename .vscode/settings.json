@@ -1,0 +1,14 @@
+{
+    "markdown-pdf.convertOnSave": true,
+    "yaml.disableSchemaDetection": [
+        "**/.github/workflows/*.yml",
+        "**/.github/workflows/*.yaml",
+        "**/.gitea/workflows/*.yml",
+        "**/.gitea/workflows/*.yaml",
+        "**/.forgejo/workflows/*.yml",
+        "**/.forgejo/workflows/*.yaml"
+    ],
+    "yaml.schemas": {
+        "kubernetes://schema/kyverno.io/v1@clusterpolicy": "policies/*.yaml"
+    }
+}

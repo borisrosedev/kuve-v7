@@ -1,0 +1,36 @@
+---
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: allowed-registries
+  annotations:
+    policies.kyverno.io/title: Allowed Registries
+    policies.kyverno.io/subject: Pod
+    policies.kyverno.io/description: >-
+      Images must come from ECR project repo. Kyverno auto-generated equivalent rules
+      for Deployment, StatefulSet, DaemonStet, Jon and CronJob from a match on Pod
+spec:
+  admission: true
+  background: true
+  applyRules: All
+  failurePolicy: Fail
+  rules:
+    - name: validate-registries
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+      validate:
+        failureAction: Audit
+        message: >-
+          Les images doivent provenir de
+          747082607185.dkr.ecr.eu-west-3.amazonaws.com
+        pattern:
+          spec:
+            =(ephemeralContainers):
+              - image: "747082607185.dkr.ecr.eu-west-3.amazonaws.com/*"
+            =(initContainers):
+              - image: "747082607185.dkr.ecr.eu-west-3.amazonaws.com/*"
+            containers:
+              - image: "747082607185.dkr.ecr.eu-west-3.amazonaws.com/*"

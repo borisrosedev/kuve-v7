@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-deployment
+  labels:
+    app: shop
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: shop
+  template:
+    metadata:
+      labels:
+        app: shop
+    spec:
+      containers:
+      - name: shop-container
+        image: 747082607185.dkr.ecr.eu-west-3.amazonaws.com/borisrose-shop:1.3
+        ports:
+          - containerPort: 80
+            name: http-web-svc
+        envFrom:
+          - configMapRef:
+              name: web
+        env:
+          - name: CURRENCY
+            valueFrom:
+              configMapKeyRef:
+                name: web
+                key: SHOP_CURRENCY
+        volumeMounts:
+          - name: nginx-config
+            mountPath: /etc/nginx/conf.d
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 256Mi
+      volumes:
+        - name: nginx-config
+          configMap:
+            name: web
+            items:
+              - key: nginx.conf
+                path: default.conf
