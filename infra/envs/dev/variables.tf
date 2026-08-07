@@ -150,3 +150,9 @@ variable "principal_identifiers" {
 variable "network_vpc_id" {
   type = string
 }
+
+
+# ================================ DOCKER =================
+variable "account_id" {
+  type = string
+}

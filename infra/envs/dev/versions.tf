@@ -6,6 +6,11 @@ terraform {
 
     }
 
+    docker = {
+      source  = "kreuzwerker/docker"
+      version = "~> 4.5.0"
+    }
+
     random = {
       source  = "hashicorp/random"
       version = "3.9.0"

@@ -11,3 +11,12 @@ provider "aws" {
 
 provider "random" {
 }
+
+
+provider "docker" {
+  registry_auth {
+    address  = "${var.account_id}.dkr.ecr.${var.region}.amazonaws.com"
+    username = ""
+    password = ""
+  }
+}

@@ -3,7 +3,7 @@ SHELL := /bin/bash
 .SHELLFLAGS := -eu -o pipefail -c
 MAKEFLAGS += --warn-undefined-variables
 # ===========================================
-ENV ?= dev
+ENV := dev
 KUBE_DIR := k8s
 INFRA_DIR := infra
 TF_DIR := $(INFRA_DIR)/envs/$(ENV)
