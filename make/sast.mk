@@ -6,5 +6,5 @@ checkov:
 trivy:
 	trivy config $(INFRA_DIR) --severity $(TRIVY_SEVERITY)
 tflint.check:
-	tflint --chdir=$(INFRA_DIR) --check --config=$(path.cwd)
+	tflint --chdir=$(INFRA_DIR) -check --config=$(path.cwd)
 tf.lint.ci: tflint.check
