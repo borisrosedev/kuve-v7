@@ -9,3 +9,11 @@ tf.fmt.ci: ## checks if terraform code is fmt (ci)
 	@terraform -chdir=$(INFRA_DIR) fmt -recursive -check
 tf.fmt: ## format terraform code
 	@terraform -chdir=$(INFRA_DIR) fmt -recursive
+
+.PHONY: tf.fmt.check
+tf.fmt.check:
+	@terraform -chdir=$(INFRA_DIR) fmt -check -recursive
+
+.PHONY: tf.lint
+tf.lint: tf.fmt.check
+	@tflint --chdir=$(INFRA_DIR) --recursive

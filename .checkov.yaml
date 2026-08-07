@@ -1,0 +1,6 @@
+---
+directory:
+  - infra
+compact: true
+quiet: true
+skip-check:
